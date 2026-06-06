@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cache-lab"
+version = "1.0.0"
+description = "Command-line cache simulator for comparing LRU and LFU eviction policies."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "beautifullantern" }]
+keywords = ["cache", "lru", "lfu", "cli", "simulation"]
+
+[project.scripts]
+cache-lab = "cache_lab.__main__:main"
