@@ -1,10 +1,11 @@
 import argparse
 import sys
+from typing import Optional
 
 from .cache import simulate
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(argv: Optional[list[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Replay cache access traces through LRU or LFU.")
     parser.add_argument("--policy", choices=["lru", "lfu", "fifo"], required=True)
     parser.add_argument("--capacity", type=int, required=True)
