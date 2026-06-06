@@ -56,6 +56,23 @@ class LFUCache:
         return False
 
 
+class FIFOCache:
+    def __init__(self, capacity: int):
+        if capacity < 1:
+            raise ValueError("capacity must be at least 1")
+        self.capacity = capacity
+        self.items: OrderedDict[str, None] = OrderedDict()
+
+    def access(self, key: str) -> bool:
+        if key in self.items:
+            return True
+
+        if len(self.items) >= self.capacity:
+            self.items.popitem(last=False)
+        self.items[key] = None
+        return False
+
+
 def simulate(policy: str, capacity: int, trace: list[str]) -> SimulationResult:
     cache = build_cache(policy, capacity)
     hits = 0
@@ -75,4 +92,6 @@ def build_cache(policy: str, capacity: int):
         return LRUCache(capacity)
     if policy == "lfu":
         return LFUCache(capacity)
-    raise ValueError("policy must be one of: lru, lfu")
+    if policy == "fifo":
+        return FIFOCache(capacity)
+    raise ValueError("policy must be one of: lru, lfu, fifo")

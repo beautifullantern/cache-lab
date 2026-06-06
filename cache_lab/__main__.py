@@ -6,7 +6,7 @@ from .cache import simulate
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Replay cache access traces through LRU or LFU.")
-    parser.add_argument("--policy", choices=["lru", "lfu"], required=True)
+    parser.add_argument("--policy", choices=["lru", "lfu", "fifo"], required=True)
     parser.add_argument("--capacity", type=int, required=True)
     parser.add_argument("keys", nargs="*", help="Access trace keys. If omitted, stdin is used.")
     args = parser.parse_args(argv)

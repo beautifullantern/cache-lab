@@ -1,6 +1,6 @@
 # cache-lab
 
-Command-line cache simulator for comparing LRU and LFU eviction behavior on repeatable access traces.
+Command-line cache simulator for comparing LRU, LFU, and FIFO eviction behavior on repeatable access traces.
 
 ## Why
 
@@ -11,6 +11,7 @@ Caching policies can feel abstract until you can replay the same workload throug
 ```bash
 python -m cache_lab --policy lru --capacity 3 A B C A D A E
 python -m cache_lab --policy lfu --capacity 3 < traces/example.txt
+python -m cache_lab --policy fifo --capacity 3 A B C A D
 ```
 
 Example output:
@@ -31,3 +32,4 @@ The package also exposes a `cache-lab` console script when installed with `pip i
 
 - `lru`: evicts the least recently used key.
 - `lfu`: evicts the least frequently used key, then oldest key on ties.
+- `fifo`: evicts the oldest inserted key, regardless of recent hits.

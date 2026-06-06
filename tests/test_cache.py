@@ -1,6 +1,6 @@
 import unittest
 
-from cache_lab import LFUCache, LRUCache, simulate
+from cache_lab import FIFOCache, LFUCache, LRUCache, simulate
 
 
 class CachePolicyTests(unittest.TestCase):
@@ -21,6 +21,15 @@ class CachePolicyTests(unittest.TestCase):
         cache.access("C")
         self.assertIn("A", cache.items)
         self.assertNotIn("B", cache.items)
+
+    def test_fifo_evicts_insert_order(self):
+        cache = FIFOCache(2)
+        cache.access("A")
+        cache.access("B")
+        self.assertTrue(cache.access("A"))
+        cache.access("C")
+        self.assertNotIn("A", cache.items)
+        self.assertIn("B", cache.items)
 
     def test_simulation_result(self):
         result = simulate("lru", 2, ["A", "B", "A", "C", "A"])
